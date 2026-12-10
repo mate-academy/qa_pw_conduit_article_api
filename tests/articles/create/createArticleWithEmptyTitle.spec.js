@@ -19,11 +19,11 @@ test('Create article with empty title', async ({
 
   const response = await articlesApi.createArticle(articlesData);
 
- expect(response.status()).toBe(200);
+ const responseBody = await response.json();
 
-  const responseBody = await response.json();
-  expect(responseBody.article.title).toBe(articlesData.title);
-  expect(responseBody.article.description).toBe(articlesData.description);
-  expect(responseBody.article.body).toBe(articlesData.body);
-  expect(responseBody.article.tagList).toEqual(articlesData.tagList);
+  console.log('Status:', response.status());
+  console.log('Response:', responseBody);
+
+  expect(response.status()).toBe(422);
+  expect(responseBody.errors.title).toContain("can't be blank");
 });
